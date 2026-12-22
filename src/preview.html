@@ -1,0 +1,65 @@
+<div id="gp-hall-360" data-embed>
+  <div id="gp-stage">
+    <canvas class="cursor-interaction" role="img" aria-label="360° view of five badminton courts. Drag to look around, or select a viewpoint and use the arrow keys."></canvas>
+    <canvas class="cursor-interaction" data-map hidden role="img" aria-label="Five side-by-side courts with five lights along each long side, 50 lights total"></canvas>
+  </div>
+  <div class="text-small" data-caption hidden></div>
+  <div id="gp-view-buttons">
+    <div class="viz-row" role="group" aria-label="View controls">
+      <button class="btn" type="button" aria-pressed="true" data-stop="0">Overview</button>
+      <button class="btn" type="button" aria-pressed="false" data-detail>Close-up</button>
+      <button class="btn" type="button" aria-pressed="false" data-plan><span>Top view</span></button>
+      <button class="btn" type="button" data-auto aria-pressed="false" aria-label="Auto-rotate" data-tooltip="Auto-rotate">
+        <span>Rotate</span>
+      </button>
+      <button class="btn" type="button" data-zoom="-1" aria-label="Zoom out" data-tooltip="Zoom out">−</button>
+      <button class="btn" type="button" data-zoom="1" aria-label="Zoom in" data-tooltip="Zoom in">+</button>
+    </div>
+    <div class="viz-row" role="group" aria-label="Court viewpoints">
+      <span class="text-small">Court</span>
+      <button class="btn" type="button" aria-label="Court 1" aria-pressed="false" data-stop="1">1</button>
+      <button class="btn" type="button" aria-label="Court 2" aria-pressed="false" data-stop="2">2</button>
+      <button class="btn" type="button" aria-label="Court 3" aria-pressed="false" data-stop="3">3</button>
+      <button class="btn" type="button" aria-label="Court 4" aria-pressed="false" data-stop="4">4</button>
+      <button class="btn" type="button" aria-label="Court 5" aria-pressed="false" data-stop="5">5</button>
+      <button class="btn" type="button" aria-pressed="false" data-roof hidden><span>Look up</span></button>
+    </div>
+  </div>
+  <section data-product aria-label="Lighting product">
+    <div class="gp-power-row">
+      <div class="gp-product-model">
+        <img src="PRODUCT_IMAGE" width="72" height="48" alt="Linear light with twin diffusers and end brackets">
+        <span data-field="model"></span>
+      </div>
+      <div class="viz-row">
+        <button type="button" class="btn" data-power aria-label="All 50 lights" aria-pressed="true"><span data-power-state>Lights on</span></button>
+        <button type="button" class="btn" data-info aria-expanded="false" aria-controls="gp-specs">Product details</button>
+      </div>
+    </div>
+    <div id="gp-specs" data-specs hidden>
+      <div><span class="text-small text-muted">Mounting</span><div>Roof beam clamps</div></div>
+      <div><span class="text-small text-muted">Diffusers</span><div>Two panels per light</div></div>
+      <div><span class="text-small text-muted">Layout</span><div data-field="layout"></div></div>
+      <div><span class="text-small text-muted">Total rating</span><div data-field="total"></div></div>
+    </div>
+  </section>
+  <span class="sr-only" role="status" data-status></span>
+</div>
+<style>
+  #gp-hall-360 {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  #gp-view-buttons {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  #gp-stage {position:relative;min-width:0;isolation:isolate}
+  #gp-hall-360 [data-product] {border-top:1px solid var(--border);padding-top:12px}
+  #gp-hall-360 .gp-power-row {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  #gp-hall-360 .gp-product-model {display:flex;align-items:center;gap:12px;font-weight:500}
+  #gp-hall-360 .gp-product-model img {border-radius:6px;flex:none}
+  #gp-specs {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:10px;margin-top:12px}
+  #gp-hall-360 [hidden] {display:none}
+  #gp-hall-360.map-open #gp-stage canvas:first-child {visibility:hidden}
+  #gp-stage canvas:not([data-map]) {display:block;touch-action:none;cursor:grab;aspect-ratio:16/9;width:100%;height:auto;min-height:260px;border-radius:12px;background:var(--muted)}
+  #gp-stage [data-map] {position:absolute;inset:0;width:100%;height:100%;background:var(--muted);border-radius:12px}
+  #gp-hall-360 canvas.drag {cursor:grabbing}
+</style>
+<script>
+/* HALL_SOURCE */
+</script>
